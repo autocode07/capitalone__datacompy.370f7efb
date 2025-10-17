@@ -1,0 +1,17 @@
+.cache
+build/
+dist/
+*.egg-info/
+*/__pycache__/
+.idea/
+*.pyc
+.DS_Store
+
+# Spark junk
+metastore_db/
+spark-warehouse/
+derby.log
+
+*.ipynb*
+docs/doctrees
+docs/.buildinfo
