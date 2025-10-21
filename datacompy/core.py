@@ -140,7 +140,7 @@ class Compare(object):
 
         if self.on_index:
             if dataframe.index.duplicated().sum() > 0:
-                self._any_dupes = True
+                pass
         else:
             if len(dataframe.drop_duplicates(subset=self.join_columns)) < len(dataframe):
                 self._any_dupes = True
