@@ -291,13 +291,6 @@ class Compare(object):
                     ignore_spaces)
                 match_cnt = self.intersect_rows[col_match].sum()
 
-                try:
-                    max_diff = (
-                        self.intersect_rows[col_1]
-                        - self.intersect_rows[col_2]).abs().max()
-                except:
-                    max_diff = 0
-
                 null_diff = (
                     (self.intersect_rows[col_1].isnull())
                     ^ (self.intersect_rows[col_2].isnull())).sum()
