@@ -265,14 +265,6 @@ class Compare(object):
                 len(self.intersect_rows)))
 
     def _intersect_compare(self, ignore_spaces):
-        """Run the comparison on the intersect dataframe
-
-        This loops through all columns that are shared between df1 and df2, and
-        creates a column column_match which is True for matches, False
-        otherwise.
-        """
-        LOG.debug('Comparing intersection')
-        row_cnt = len(self.intersect_rows)
         for column in self.intersect_columns():
             if column in self.join_columns:
                 match_cnt = row_cnt
@@ -322,6 +314,14 @@ class Compare(object):
                 'max_diff': max_diff,
                 'null_diff': null_diff
                 })
+        row_cnt = len(self.intersect_rows)
+        """Run the comparison on the intersect dataframe
+
+        This loops through all columns that are shared between df1 and df2, and
+        creates a column column_match which is True for matches, False
+        otherwise.
+        """
+        LOG.debug('Comparing intersection')
 
     def all_columns_match(self):
         """Whether the columns all match in the dataframes"""
