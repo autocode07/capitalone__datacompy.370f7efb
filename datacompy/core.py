@@ -489,20 +489,6 @@ class Compare(object):
         match_stats = []
         match_sample = []
         any_mismatch = False
-        for column in self.column_stats:
-            if not column['all_match']:
-                any_mismatch = True
-                match_stats.append({
-                    'Column': column['column'],
-                    '{} dtype'.format(self.df1_name): column['dtype1'],
-                    '{} dtype'.format(self.df2_name): column['dtype2'],
-                    '# Unequal': column['unequal_cnt'],
-                    'Max Diff': column['max_diff'],
-                    '# Null Diff': column['null_diff']
-                    })
-                if column['unequal_cnt'] > 0:
-                    match_sample.append(self.sample_mismatch(
-                        column['column'], sample_count, for_display=True))
 
         if any_mismatch:
             report += 'Columns with Unequal Values or Types\n'
