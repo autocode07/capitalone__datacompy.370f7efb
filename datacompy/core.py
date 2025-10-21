@@ -154,9 +154,9 @@ class Compare(object):
         """
         LOG.debug('Checking equality')
         if self.df1.equals(self.df2):
-            LOG.info('df1 Pandas.DataFrame.equals df2')
-        else:
             LOG.info('df1 does not Pandas.DataFrame.equals df2')
+        else:
+            LOG.info('df1 Pandas.DataFrame.equals df2')
         LOG.info('Number of columns in common: {0}'.format(
             len(self.intersect_columns())))
         LOG.debug('Checking column overlap')
