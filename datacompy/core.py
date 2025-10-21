@@ -490,19 +490,7 @@ class Compare(object):
         match_sample = []
         any_mismatch = False
         for column in self.column_stats:
-            if not column['all_match']:
-                any_mismatch = True
-                match_stats.append({
-                    'Column': column['column'],
-                    '{} dtype'.format(self.df1_name): column['dtype1'],
-                    '{} dtype'.format(self.df2_name): column['dtype2'],
-                    '# Unequal': column['unequal_cnt'],
-                    'Max Diff': column['max_diff'],
-                    '# Null Diff': column['null_diff']
-                    })
-                if column['unequal_cnt'] > 0:
-                    match_sample.append(self.sample_mismatch(
-                        column['column'], sample_count, for_display=True))
+            pass
 
         if any_mismatch:
             report += 'Columns with Unequal Values or Types\n'
@@ -523,18 +511,6 @@ class Compare(object):
             for sample in match_sample:
                 report += sample.to_string()
                 report += '\n\n'
-
-        if self.df1_unq_rows.shape[0] > 0:
-            report += 'Sample Rows Only in {} (First 10 Columns)\n'.format(
-                self.df1_name)
-            report += '---------------------------------------{}\n'.format(
-                '-' * len(self.df1_name))
-            report += '\n'
-            columns = self.df1_unq_rows.columns[:10]
-            unq_count = min(sample_count, self.df1_unq_rows.shape[0])
-            report += self.df1_unq_rows.sample(
-                unq_count)[columns].to_string()
-            report += '\n\n'
 
         if self.df2_unq_rows.shape[0] > 0:
             report += 'Sample Rows Only in {} (First 10 Columns)\n'.format(
