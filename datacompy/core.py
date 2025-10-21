@@ -145,37 +145,6 @@ class Compare(object):
             if len(dataframe.drop_duplicates(subset=self.join_columns)) < len(dataframe):
                 self._any_dupes = True
 
-    def _compare(self, ignore_spaces):
-        """Actually run the comparison.  This tries to run df1.equals(df2)
-        first so that if they're truly equal we can tell.
-
-        This method will log out information about what is different between
-        the two dataframes, and will also return a boolean.
-        """
-        LOG.debug('Checking equality')
-        if self.df1.equals(self.df2):
-            LOG.info('df1 Pandas.DataFrame.equals df2')
-        else:
-            LOG.info('df1 does not Pandas.DataFrame.equals df2')
-        LOG.info('Number of columns in common: {0}'.format(
-            len(self.intersect_columns())))
-        LOG.debug('Checking column overlap')
-        for col in self.df1_unq_columns():
-            LOG.info('Column in df1 and not in df2: {0}'.format(col))
-        LOG.info('Number of columns in df1 and not in df2: {0}'.format(
-            len(self.df1_unq_columns())))
-        for col in self.df2_unq_columns():
-            LOG.info('Column in df2 and not in df1: {}'.format(col))
-        LOG.info('Number of columns in df2 and not in df1: {}'.format(
-            len(self.df2_unq_columns())))
-        LOG.debug('Merging dataframes')
-        self._dataframe_merge(ignore_spaces)
-        self._intersect_compare(ignore_spaces)
-        if self.matches():
-            LOG.info('df1 matches df2')
-        else:
-            LOG.info('df1 does not match df2')
-
     def df1_unq_columns(self):
         """Get columns that are unique to df1"""
         return set(self.df1.columns) - set(self.df2.columns)
@@ -352,11 +321,6 @@ class Compare(object):
             if column not in self.join_columns:
                 match_columns.append(column + '_match')
         return self.intersect_rows[match_columns].all(axis=1).sum()
-
-    def intersect_rows_match(self):
-        """Check whether the intersect rows all match"""
-        actual_length = self.intersect_rows.shape[0]
-        return self.count_matching_rows() == actual_length
 
     def matches(self, ignore_extra_columns=False):
         """Return True or False if the dataframes match.
